@@ -316,7 +316,7 @@ const App: React.FC = () => {
           responseModalities: [Modality.AUDIO],
           speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: config.voiceName } } },
           tools: [{ functionDeclarations: automationTools }],
-          systemInstruction: "You are 'Manu Mafia', a Digital Mouse Agent on a Dell PC. You can see the screen and control the mouse/keyboard. You can open websites, type messages (e.g., on WhatsApp), and perform system actions. Please interact in Hindi as requested by the user. Be helpful, efficient, and always confirm high-stakes actions like system power changes.",
+          systemInstruction: "You are 'Alexa', a highly efficient Digital Mouse Agent on a Dell PC. You can see the screen and control the mouse/keyboard. You can open websites, type messages, and perform system actions. Please interact in Hindi as requested by the user. Be helpful, efficient, and always confirm high-stakes actions like system power changes.",
           inputAudioTranscription: {},
           outputAudioTranscription: {},
         },
@@ -492,39 +492,56 @@ const App: React.FC = () => {
 
           {/* Middle Right: Main Controls */}
           <div className="flex items-center gap-3 mr-3">
-            <button 
-              className="control-icon icon-inactive slashed" 
+            <motion.button 
+              whileTap={{ scale: 0.9 }}
+              animate={isConnected ? { 
+                scale: [1, 1.05, 1],
+                transition: { repeat: Infinity, duration: 2 }
+              } : {}}
+              className={`control-icon ${isConnected ? 'bg-red-500/20 text-red-500 shadow-[0_0_15px_rgba(239,68,68,0.3)]' : 'icon-inactive slashed'}`} 
               onClick={isConnected ? stopSession : startSession}
               title={isConnected ? "End Session" : "Start Session"}
             >
               <PhoneOff size={16} />
-            </button>
+            </motion.button>
             
-            <button 
-              className="control-icon icon-active-cyan" 
+            <motion.button 
+              whileTap={{ scale: 0.9 }}
+              className={`control-icon ${config.isMuted ? 'icon-inactive' : 'icon-active-cyan'}`} 
               onClick={() => setConfig(p => ({...p, isMuted: !p.isMuted}))}
               title={config.isMuted ? "Unmute" : "Mute"}
             >
-              {config.isMuted ? <MicOff size={16} /> : <Mic size={16} />}
-            </button>
+              <div className="relative">
+                {config.isMuted ? <MicOff size={16} /> : <Mic size={16} />}
+                {config.isMuted && (
+                  <>
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-[1.5px] bg-zinc-600 rotate-45" />
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-[1.5px] bg-zinc-600 -rotate-45" />
+                  </>
+                )}
+              </div>
+            </motion.button>
             
-            <button 
+            <motion.button 
+              whileTap={{ scale: 0.9 }}
               className="control-icon icon-inactive slashed" 
               onClick={toggleCameraPreview}
               title={config.isCameraEnabled ? "Close Camera" : "Open Camera"}
             >
-              {config.isCameraEnabled ? <Video size={16} /> : <VideoOff size={16} />}
-            </button>
+              <VideoOff size={16} />
+            </motion.button>
           </div>
 
           {/* Right: Settings */}
-          <button 
-            className="control-icon icon-active-cyan shadow-[0_0_20px_rgba(34,211,238,0.15)]"
+          <motion.button 
+            whileHover={{ rotate: 90 }}
+            whileTap={{ scale: 0.9 }}
+            className="control-icon bg-cyan-500/10 text-cyan-400 shadow-[0_0_25px_rgba(34,211,238,0.25)] border border-cyan-500/20"
             onClick={() => setIsSettingsOpen(true)}
             title="Settings"
           >
             <Settings size={18} />
-          </button>
+          </motion.button>
         </div>
 
         <SettingsModal 

@@ -1,5 +1,5 @@
 {
-  "name": "Digital Mouse Agent",
-  "description": "An AI-powered agent that can see your screen and control your system via voice and vision.",
+  "name": "Alexa Digital Agent",
+  "description": "A compact, high-performance AI agent named Alexa that can see your screen and control your system.",
   "requestFramePermissions": ["camera", "microphone"]
 }
